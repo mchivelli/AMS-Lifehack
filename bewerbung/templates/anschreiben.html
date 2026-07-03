@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<title>Anschreiben</title>
+<style>
+  /* ==== Design-Tokens: aus bewerbungen/design-tokens.md setzen, damit das
+     Anschreiben das Design des Lebenslaufs erbt. ==== */
+  :root {
+    --accent: #1a3a5c;            /* Akzentfarbe des CV (Überschriften/Linien) */
+    --text: #1c1c1c;
+    --muted: #555;
+    --font-body: "Georgia", "Times New Roman", serif;   /* Schriftcharakter des CV */
+    --font-head: "Georgia", "Times New Roman", serif;
+    --rule: 1px solid var(--accent);   /* Trenner-Stil des CV nachahmen */
+  }
+
+  @page { size: A4; margin: 0; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    font-size: 11pt;
+    line-height: 1.5;
+    width: 210mm; min-height: 297mm;
+    box-sizing: border-box;
+    padding: 20mm 22mm 18mm 22mm;
+  }
+
+  header { border-bottom: var(--rule); padding-bottom: 4mm; margin-bottom: 8mm; }
+  header .name {
+    font-family: var(--font-head);
+    font-size: 17pt; font-weight: 700; color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  header .contact { font-size: 9pt; color: var(--muted); margin-top: 1mm; }
+  header .contact span + span::before { content: "  ·  "; color: var(--muted); }
+
+  .empfaenger { margin-bottom: 8mm; }
+  .empfaenger p { margin: 0; }
+
+  .ort-datum { text-align: right; margin-bottom: 8mm; }
+
+  .betreff { font-weight: 700; color: var(--accent); margin-bottom: 6mm; }
+
+  main p { margin: 0 0 4mm 0; text-align: left; }
+
+  .gruss { margin-top: 8mm; }
+  .unterschrift { margin-top: 10mm; font-weight: 600; }
+
+  .anlagen { margin-top: 10mm; font-size: 9pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="name">{{VORNAME}} {{NACHNAME}}</div>
+  <div class="contact">
+    <span>{{ADRESSE}}</span><span>{{TELEFON}}</span><span>{{EMAIL}}</span>
+  </div>
+</header>
+
+<div class="empfaenger">
+  <p>{{FIRMA}}</p>
+  <p>{{KONTAKTPERSON_MIT_TITEL}}</p>
+  <p>{{FIRMEN_ADRESSE}}</p>
+</div>
+
+<div class="ort-datum">{{ORT}}, am {{DATUM}}</div>
+
+<div class="betreff">Bewerbung als {{POSITION}}{{REF_NR}}</div>
+
+<main>
+  <p>{{ANREDE}},</p>
+
+  <!-- Hier die Absätze des humanisierten Anschreibens einsetzen.
+       Max. 4–5 Absätze; das gerenderte PDF MUSS auf eine Seite passen. -->
+  <p>{{ABSATZ_1}}</p>
+  <p>{{ABSATZ_2}}</p>
+  <p>{{ABSATZ_3}}</p>
+  <p>{{ABSATZ_4}}</p>
+</main>
+
+<div class="gruss">Mit freundlichen Grüßen</div>
+<div class="unterschrift">{{VORNAME}} {{NACHNAME}}</div>
+
+<div class="anlagen">Anlage: Lebenslauf</div>
+
+</body>
+</html>
